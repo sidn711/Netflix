@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Details</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="details-body">
+
+  <a href="index.html" class="back-btn">← Back</a>
+
+  <div class="movie-details fade-in">
+    <img id="movie-img" class="details-poster">
+
+    <div class="details-info">
+      <h1 id="movie-title"></h1>
+      <p id="movie-desc"></p>
+
+      <p class="meta">
+        <span id="movie-year"></span> • 
+        <span id="movie-genre"></span>
+      </p>
+
+      <a id="movie-trailer" target="_blank" class="watch-btn">Watch Trailer</a>
+    </div>
+  </div>
+
+  <script>
+    const movie = JSON.parse(localStorage.getItem("selectedMovie"));
+    document.getElementById("movie-img").src = movie.image;
+    document.getElementById("movie-title").innerText = movie.title;
+    document.getElementById("movie-desc").innerText = movie.desc;
+    document.getElementById("movie-year").innerText = "Year: " + movie.year;
+    document.getElementById("movie-genre").innerText = "Genre: " + movie.genre;
+    document.getElementById("movie-trailer").href = movie.trailer;
+  </script>
+
+</body>
+</html>
